@@ -14,7 +14,7 @@ Summary:	GTK+ / GNOME 2 widget builder
 Name:		glade3
 Epoch:		1
 Version:	3.8.5
-Release:	8
+Release:	9
 License:	GPLv2+
 Group:		Development/GNOME and GTK+
 Url:		https://glade.gnome.org
@@ -38,7 +38,6 @@ BuildRequires:	pkgconfig(gtk+-2.0)
 #BuildRequires:	pkgconfig(pygtk-2.0)
 BuildRequires:	pkgconfig(glib-2.0)
 BuildRequires:	glib-gettextize
-BuildRequires:	python2-devel
 Requires(post,postun):	desktop-file-utils
 #Requires:	pygtk2.0
 
@@ -79,7 +78,8 @@ autoreconf -fi
 %configure \
 	--disable-gtk-doc \
 	--disable-gnome \
-	--disable-compile-warnings PYTHON=python2
+	--disable-compile-warnings \
+	--disable-python
 
 %make LIBS='-lgmodule-2.0'
 
